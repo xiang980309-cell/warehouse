@@ -206,7 +206,7 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance
 
 .app{display:flex;min-height:100vh}
 
-.sb{background:var(--s1);border-right:1px solid var(--bd);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:250px;height:100vh;z-index:100;transition:transform .3s ease}
+.sb{background:rgba(17,20,26,.55);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.8);padding:1.1rem 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;width:250px;height:100vh;z-index:100;transition:transform .3s ease}
 
 .sbh{display:flex;align-items:center;gap:.5rem;padding:0 1.1rem 1.2rem;border-bottom:1px solid var(--bd);margin-bottom:.5rem}
 
@@ -218,9 +218,9 @@ input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;appearance
 
 .nl{font-size:.6rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--t3);padding:.75rem .65rem .35rem}
 
-.ni{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;border-radius:var(--r);cursor:pointer;transition:all var(--tr);color:var(--t2);font-size:.82rem;margin-bottom:1px;user-select:none}
+.ni{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;border-radius:var(--r);cursor:pointer;transition:all var(--tr);color:var(--t2);font-size:.82rem;margin-bottom:1px;user-select:none;border:1px solid rgba(255,255,255,.38);box-shadow:0 0 5px rgba(255,255,255,.08)}
 
-.ni:hover{background:var(--s2);color:var(--t1)}.ni.on{background:var(--ag);color:var(--ac);font-weight:500}
+.ni:hover{background:rgba(255,255,255,.08);color:var(--t1);transform:translateY(-1px)}.ni.on{background:var(--ac);color:#0a1f17;font-weight:600;border-color:var(--ac);box-shadow:0 4px 14px rgba(52,211,153,.35)}
 
 .ni svg{width:16px;height:16px;flex-shrink:0;opacity:.6}.ni.on svg{opacity:1}
 
@@ -642,7 +642,7 @@ tbody tr{border-bottom:1px solid var(--bd);transition:background var(--tr)}tbody
 
 /*@media(max-width:1200px){.stats{display:grid;grid-template-columns:repeat(4,1fr);width:100%}.dg{grid-template-columns:1fr}.fr{grid-template-columns:1fr}.qg{grid-template-columns:repeat(2,1fr)}}*/
 
-@media(max-width:992px){.app{display:flex}.sb{transform:translateX(-100%);width:270px}.sb.open{transform:translateX(0)}.mn{margin-left:0}.bm{display:flex}.top{padding:.6rem .9rem}.sbox{width:100%;flex:1}.cnt{padding:1rem .6rem 2rem}.stats{display:grid;grid-template-columns:repeat(2,1fr)!important;gap:.5rem;width:100%}.sc .sv{font-size:1.3rem}.mdl{max-width:95vw}.mdl.wide{max-width:95vw}.mdl.xw{max-width:95vw}.tb{gap:.4rem}.sbox{max-width:100%}.fch{max-width:100%;overflow-x:auto;padding-bottom:.3rem}.fc{flex-shrink:0}.dg{grid-template-columns:1fr!important}.pnl{width:100%}}
+@media(max-width:992px){.app{display:flex}.sb{transform:translateX(-100%);width:100%}.sb.open{transform:translateX(0)}.mn{margin-left:0}.bm{display:flex}.top{padding:.6rem .9rem}.sbox{width:100%;flex:1}.cnt{padding:1rem .6rem 2rem}.stats{display:grid;grid-template-columns:repeat(2,1fr)!important;gap:.5rem;width:100%}.sc .sv{font-size:1.3rem}.mdl{max-width:95vw}.mdl.wide{max-width:95vw}.mdl.xw{max-width:95vw}.tb{gap:.4rem}.sbox{max-width:100%}.fch{max-width:100%;overflow-x:auto;padding-bottom:.3rem}.fc{flex-shrink:0}.dg{grid-template-columns:1fr!important}.pnl{width:100%}}
 
 @media(max-width:600px){.cnt{padding:.8rem .4rem 1.5rem}.stats{grid-template-columns:1fr 1fr!important;gap:.35rem}.sc{padding:.6rem .7rem}.sc .sv{font-size:1.1rem}.tw{overflow-x:auto}.tb{gap:.3rem}.top{padding:.5rem .6rem;gap:.3rem}.sbox input{font-size:.72rem;padding:.35rem .7rem .35rem 2rem}.btn.bp.bs{font-size:.75rem;padding:.5rem .75rem}.csi{gap:.3rem;padding:.4rem .5rem;flex-wrap:wrap}.csi .cb2{gap:.1rem}.pnH{padding:.5rem .7rem}.pnT{font-size:.75rem}.pnl{width:100%}.hide-sm{display:none!important}}
 
@@ -656,7 +656,7 @@ tbody tr{border-bottom:1px solid var(--bd);transition:background var(--tr)}tbody
 
 .btn:disabled,.bp:disabled{opacity:.5;cursor:not-allowed;box-shadow:none;transform:none;filter:none}
 
-.sb{background:linear-gradient(180deg,var(--s1),var(--bg))}
+.sb{background:rgba(17,20,26,.55)}
 
 .top{background:rgba(18,22,32,.88);backdrop-filter:blur(10px)}
 
@@ -1408,15 +1408,17 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 }
 
-.ni:hover{background:rgba(255,255,255,.05)}
+.ni:hover{background:rgba(255,255,255,.08);transform:translateY(-1px)}
 
 .ni.on{
 
-  background:var(--ag);
+  background:var(--ac);
 
-  color:var(--ac);
+  color:#0a1f17;
 
-  box-shadow:inset 0 0 0 1px rgba(124,140,255,.22)
+  border-color:var(--ac);
+
+  box-shadow:0 4px 14px rgba(52,211,153,.35)
 
 }
 
@@ -1438,7 +1440,7 @@ tr:hover td{background:rgba(255,255,255,.02)}
 
 }
 
-.sb,header,.hdr{
+header,.hdr{
 
   background:rgba(10,12,16,.72);
 
@@ -2407,6 +2409,18 @@ body.modal-open main{
 
 }
 
+.mo .mf:has(.btn + .btn) .btn{flex:1 1 0;min-width:0}
+
+.sbx{display:none;width:38px;height:38px;align-items:center;justify-content:center;background:var(--s2);border:1px solid var(--bd);border-radius:10px;color:var(--t2);cursor:pointer;margin-left:auto}
+@media(max-width:992px){.sbx{display:flex}}
+
+.navd{display:flex;gap:.55rem;min-height:0}
+.navd-p{flex:1 1 50%;min-width:0;overflow-y:auto;display:flex;flex-direction:column;gap:.25rem;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.38);border-radius:12px;padding:.4rem}
+.navg{display:flex;align-items:center;width:100%;text-align:left;background:none;border:1px solid rgba(255,255,255,.38);box-shadow:0 0 5px rgba(255,255,255,.08);transition:all var(--tr);color:var(--t2);font-size:.82rem;font-weight:600;padding:.72rem .8rem;border-radius:10px;cursor:pointer;white-space:normal;line-height:1.3}
+.navg:hover{background:rgba(255,255,255,.08);color:var(--t1);transform:translateY(-1px)}
+.navg.on{background:var(--ac);color:#0a1f17;border-color:var(--ac);box-shadow:0 4px 14px rgba(52,211,153,.35)}
+
+
 .mo{pointer-events:auto;cursor:default}
 
 .mo .mdl{cursor:auto}
@@ -2429,6 +2443,19 @@ body.modal-open main{
   .tm{font-size:.7rem!important}
   .tw{-webkit-overflow-scrolling:touch}
   #langBtn{width:56px}
+  #mc table:has(tr.acct-row){display:block;width:100%}
+  #mc table:has(tr.acct-row) tbody{display:block}
+  #mc tr.acct-row{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .55rem;padding:.62rem .7rem;border-bottom:1px solid var(--bd)}
+  #mc tr.acct-row td{border:none;padding:0;display:flex;align-items:center;background:none}
+  #mc tr.acct-row td:nth-child(1){order:1;font-size:.84rem;flex:0 0 auto;width:auto!important;min-width:0}
+  #mc tr.acct-row td:nth-child(2){order:5;flex:1 0 100%;font-size:.72rem;color:var(--t3);width:auto!important}
+  #mc tr.acct-row td:nth-child(3){order:2;flex:0 0 auto;width:auto!important;min-width:0}
+  #mc tr.acct-row td:nth-child(4){order:3;flex:0 0 auto;width:auto!important;min-width:0}
+  #mc tr.acct-row td:nth-child(5){order:4;flex:0 0 auto;width:auto!important;min-width:0;text-align:left!important}
+  #mc tr.acct-row td:nth-child(5) .btn{min-width:0;padding:0 .55rem;min-height:36px}
+  #mc tr.acct-row .acct-btn-t{display:none}
+  #mc tr.acct-row .badge{font-size:.62rem!important;padding:.08rem .38rem}
+  #mc tr.acct-row{gap:.4rem .45rem}
 }
 /* === 中葡切换布局稳定 2026-11-08 === */
 @media(min-width:601px){
@@ -2496,7 +2523,7 @@ body.modal-open main{
 
 <aside class="sb" id="sidebar">
 
-  <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b></div>
+  <div class="sbh"><i>C</i><b>Cloud<span>Stock</span></b><button type="button" class="sbx" onclick="togSB()" title="" data-t-title="close"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
 
   <nav class="sbnav" id="sbNav"></nav>
 
@@ -2736,6 +2763,14 @@ body.modal-open main{
 <!-- W3 Batch Confirm Dialog -->
 
 <div class="mo" id="ordBatchMo"><div class="mdl" style="max-width:420px"><div class="mh"><span class="mt" data-t="batchConfirm">批量确认</span><button class="mx" onclick="cMo('ordBatchMo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mb" id="ordBatchBody"></div><div class="mf"><button type="button" class="btn bg bs" onclick="cMo('ordBatchMo')" data-t="cancel">取消</button><button type="button" class="btn bp bs" id="ordBatchGo" onclick="ordBatchGo()">确认</button></div></div></div>
+
+<!-- Reset Password Confirm Dialog -->
+
+<div class="mo" id="resetPwdMo"><div class="mdl" style="max-width:380px"><div class="mh"><span class="mt" data-t="resetPwdTitle">重置密码确认</span><button class="mx" onclick="cMo('resetPwdMo')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mb" id="resetPwdBody"></div><div class="mf"><button type="button" class="btn bg bs" onclick="cMo('resetPwdMo')" data-t="cancel">取消</button><button type="button" class="btn bp bs" onclick="acctResetDo()" data-t="resetPwdGo">确认重置</button></div></div></div>
+
+<!-- Pwd Change Dialog -->
+
+<div class="mo" id="pwdChMo" style="z-index:600"><div class="mdl" style="max-width:360px"><div class="mh"><span class="mt" data-t="pwdChTitle">修改密码</span><button class="mx" onclick="pwdChClose()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div><div class="mb"><div id="pwdChHint" style="display:none;font-size:.72rem;color:var(--wa);background:rgba(232,184,109,.12);border:1px solid rgba(232,184,109,.35);border-radius:var(--r);padding:.5rem .7rem;margin-bottom:.75rem"></div><div class="fgm"><label data-t="pwdChCur">当前密码</label><input id="pwdChCur" type="password" /></div><div class="fgm"><label data-t="pwdChNew">新密码</label><input id="pwdChNew" type="password" /></div><div class="fgm"><label data-t="pwdChConfirm">确认新密码</label><input id="pwdChConfirm" type="password" /></div></div><div class="mf"><button type="button" class="btn bg bs" onclick="pwdChClose()" data-t="cancel">取消</button><button type="button" class="btn bp bs" onclick="pwdChange()" data-t="pwdChSave">保存</button></div></div></div>
 
 <!-- W8 RMA Dialog -->
 
@@ -3317,7 +3352,7 @@ const T = {
 
     poInfoPieces:'件数', poInfoName:'姓名', poInfoPaid:'国内已付款', poInfoAddr:'收货地址',
 
-    poInfoBoxes:'箱数', poInfoCount:'件数', poYes:'是', poNo:'否', dataLoading:'数据加载中…', onibus:'巴士', outStock:'缺货', poImportNeedLib:'缺少导入依赖库', srcShop:'商城', logout:'退出登录', rptPage:'退货与报表', rmaTab:'退货 RMA', tabTurn:'周转', tabSlow:'滞销', tabMargin:'毛利', tabShip:'发货时效', rmaNew:'新建退货单', rmaNo:'退货单号', rmaOrig:'原订单号', rmaCus:'客户', rmaNote2:'备注', rmaCondGood:'良品', rmaCondDef:'残次', rmaPost:'退货入库', rmaPosted:'已入库', rmaStrategyHint:'良品回补可售库存（RMA 流水）；残次仅记录不回补', rmaQty:'数量', rmaDel:'删除', rptExport:'导出 CSV', rptSku:'SKU', rptSold30:'30 天出库', rptAvgStock:'当前库存', rptTurnover:'周转', rptLastOut:'最近出库', rptMarginRev:'收入', rptMarginCost:'成本', rptMarginRate:'毛利率', rptLead:'平均处理时长', rptOrders:'完成单', rptNone:'暂无数据', category:'分类', printLabel:'打印标签', reconPage:'对账报表', reconAdmin:'管理单', reconShop:'商城单', reconInToday:'今日入库', reconOutToday:'今日出库', reconAnom:'异常列表', reconNegStock:'负库存', reconLate:'超期未处理', reconNoShip:'缺发货信息', reconAmtDiff:'金额不一致', reconNone:'无异常', auditPage:'日志与通知', auditTitle:'审计日志', notiTitle:'低库存通知', auditTime:'时间', auditBy:'操作人', auditType:'类型', auditTable:'对象', auditSummary:'摘要', notiQty:'当前', notiMin:'阈值', notiResend:'重发', notiView:'查看', notiResolved:'已恢复', notiEmpty:'暂无低库存通知', auditEmpty:'暂无日志', lowStock:'低库存', countTask:'盘点', countNew:'新建盘点单', countNo:'盘点单号', countName:'盘点名称', countScope:'盘点范围', countScopeAll:'全盘', countScopeCat:'按分类', countCat:'分类', countCreate:'创建盘点单', countRows:'行', countEntered:'已录入', countBook:'账面', countActual:'实盘', countDiff:'差异', countPlu:'盘盈', countPls:'盘亏', countSave:'暂存', countPost:'过账', countStatusOpen:'进行中', countPosted:'已过账', countDel:'删除', countBack:'返回列表', countPostTitle:'确认过账', countPostHint:'过账按差异调增/调减库存并写入流水（COUNT 前缀）；账面为创建时快照；过账后不可修改', countNoActual:'未录入实盘的行不参与过账', countConfirmDel:'确认删除该盘点单？库存不受影响', noData:'暂无数据', createdBy:'创建人', ordQPh:'搜索单号/SKU，回车直达', batchAll:'全选', batchPick:'批量拣货', batchDone:'批量完成', batchPrint:'批量打印', batchConfirm:'批量确认', batchOrders:'订单', batchExpect:'预计出库明细', batchStockHint:'库存已于下单时扣减，完成出库不再变动库存', batchOk:'成功 {0} 单', batchErr:'失败 {0} 单', batchRetry:'重试未成功', batchNone:'请先勾选订单', batchClear:'清除选择', batchWrongState:'状态不符',
+    poInfoBoxes:'箱数', poInfoCount:'件数', poYes:'是', poNo:'否', pwdChTitle:'修改密码', pwdChForce:'首次登录或密码已被重置，请先修改密码', pwdChCur:'当前密码', pwdChNew:'新密码', pwdChConfirm:'确认新密码', pwdChSave:'保存', pwdChMismatch:'两次输入不一致', pwdChSame:'新密码不能与当前相同', pwdChWeak:'新密码至少 6 位', pwdChNeedSql:'自助改密未启用：请联系管理员执行 SQL 升级后重试', pwdChOk:'密码修改成功', pwdChCurWrong:'当前密码错误', resetPwd:'重置密码', resetPwdTitle:'重置密码确认', resetPwdGo:'确认重置', resetPwdHint:'重置后该账号下次登录将被要求修改密码', resetPwdAsk:'确认重置 {0} 的密码为 admin777？', resetPwdOk:'密码已重置为 admin777', dataLoading:'数据加载中…', onibus:'巴士', outStock:'缺货', poImportNeedLib:'缺少导入依赖库', srcShop:'商城', logout:'退出登录', rptPage:'退货与报表', rmaTab:'退货 RMA', tabTurn:'周转', tabSlow:'滞销', tabMargin:'毛利', tabShip:'发货时效', rmaNew:'新建退货单', rmaNo:'退货单号', rmaOrig:'原订单号', rmaCus:'客户', rmaNote2:'备注', rmaCondGood:'良品', rmaCondDef:'残次', rmaPost:'退货入库', rmaPosted:'已入库', rmaStrategyHint:'良品回补可售库存（RMA 流水）；残次仅记录不回补', rmaQty:'数量', rmaDel:'删除', rptExport:'导出 CSV', rptSku:'SKU', rptSold30:'30 天出库', rptAvgStock:'当前库存', rptTurnover:'周转', rptLastOut:'最近出库', rptMarginRev:'收入', rptMarginCost:'成本', rptMarginRate:'毛利率', rptLead:'平均处理时长', rptOrders:'完成单', rptNone:'暂无数据', category:'分类', printLabel:'打印标签', reconPage:'对账报表', reconAdmin:'管理单', reconShop:'商城单', reconInToday:'今日入库', reconOutToday:'今日出库', reconAnom:'异常列表', reconNegStock:'负库存', reconLate:'超期未处理', reconNoShip:'缺发货信息', reconAmtDiff:'金额不一致', reconNone:'无异常', auditPage:'日志与通知', auditTitle:'审计日志', notiTitle:'低库存通知', auditTime:'时间', auditBy:'操作人', auditType:'类型', auditTable:'对象', auditSummary:'摘要', notiQty:'当前', notiMin:'阈值', notiResend:'重发', notiView:'查看', notiResolved:'已恢复', notiEmpty:'暂无低库存通知', auditEmpty:'暂无日志', lowStock:'低库存', countTask:'盘点', countNew:'新建盘点单', countNo:'盘点单号', countName:'盘点名称', countScope:'盘点范围', countScopeAll:'全盘', countScopeCat:'按分类', countCat:'分类', countCreate:'创建盘点单', countRows:'行', countEntered:'已录入', countBook:'账面', countActual:'实盘', countDiff:'差异', countPlu:'盘盈', countPls:'盘亏', countSave:'暂存', countPost:'过账', countStatusOpen:'进行中', countPosted:'已过账', countDel:'删除', countBack:'返回列表', countPostTitle:'确认过账', countPostHint:'过账按差异调增/调减库存并写入流水（COUNT 前缀）；账面为创建时快照；过账后不可修改', countNoActual:'未录入实盘的行不参与过账', countConfirmDel:'确认删除该盘点单？库存不受影响', noData:'暂无数据', createdBy:'创建人', ordQPh:'搜索单号/SKU，回车直达', batchAll:'全选', batchPick:'批量拣货', batchDone:'批量完成', batchPrint:'批量打印', batchConfirm:'批量确认', batchOrders:'订单', batchExpect:'预计出库明细', batchStockHint:'库存已于下单时扣减，完成出库不再变动库存', batchOk:'成功 {0} 单', batchErr:'失败 {0} 单', batchRetry:'重试未成功', batchNone:'请先勾选订单', batchClear:'清除选择', batchWrongState:'状态不符',
 
   },
 
@@ -3689,7 +3724,7 @@ const T = {
 
     poInfoPieces:'Peças', poInfoName:'Nome', poInfoPaid:'Pago', poInfoAddr:'Endereço',
 
-    poInfoBoxes:'Caixas', poInfoCount:'Peças', poYes:'Sim', poNo:'Não', dataLoading:'Carregando dados…', onibus:'Ônibus', outStock:'Esgotado', poImportNeedLib:'Biblioteca de importação ausente', srcShop:'Loja', logout:'Sair', rptPage:'Devoluções e relatórios', rmaTab:'Devoluções', tabTurn:'Giro', tabSlow:'Parados', tabMargin:'Margem', tabShip:'Prazo', rmaNew:'Nova devolução', rmaNo:'Nº devolução', rmaOrig:'Pedido origem', rmaCus:'Cliente', rmaNote2:'Obs', rmaCondGood:'Bom', rmaCondDef:'Defeituoso', rmaPost:'Entrar estoque', rmaPosted:'Entrado', rmaStrategyHint:'Bom retorna ao estoque (movimento RMA); defeituoso só registra', rmaQty:'Qtd', rmaDel:'Excluir', rptExport:'Exportar CSV', rptSku:'SKU', rptSold30:'Saída 30d', rptAvgStock:'Estoque', rptTurnover:'Giro', rptLastOut:'Última saída', rptMarginRev:'Receita', rptMarginCost:'Custo', rptMarginRate:'Margem', rptLead:'Tempo médio', rptOrders:'Concluídos', rptNone:'Sem dados', category:'Categoria', printLabel:'Imprimir etiqueta', reconPage:'Conciliação', reconAdmin:'Pedidos admin', reconShop:'Pedidos loja', reconInToday:'Entradas hoje', reconOutToday:'Saídas hoje', reconAnom:'Anomalias', reconNegStock:'Estoque negativo', reconLate:'Pendente >48h', reconNoShip:'Sem info de envio', reconAmtDiff:'Valor divergente', reconNone:'Sem anomalias', auditPage:'Log e alertas', auditTitle:'Log de auditoria', notiTitle:'Alertas de estoque', auditTime:'Hora', auditBy:'Operador', auditType:'Tipo', auditTable:'Objeto', auditSummary:'Resumo', notiQty:'Atual', notiMin:'Mínimo', notiResend:'Reenviar', notiView:'Ver', notiResolved:'Resolvido', notiEmpty:'Sem alertas', auditEmpty:'Sem registros', lowStock:'Baixo', countTask:'Inventário', countNew:'Novo inventário', countNo:'Nº', countName:'Nome', countScope:'Escopo', countScopeAll:'Total', countScopeCat:'Por categoria', countCat:'Categoria', countCreate:'Criar inventário', countRows:'linhas', countEntered:'Contado', countBook:'Sistema', countActual:'Contado', countDiff:'Diferença', countPlu:'Sobra', countPls:'Falta', countSave:'Salvar', countPost:'Lançar', countStatusOpen:'Em andamento', countPosted:'Lançado', countDel:'Excluir', countBack:'Voltar', countPostTitle:'Confirmar lançamento', countPostHint:'O lançamento ajusta o estoque pela diferença e grava movimento (prefixo COUNT); sistema é o valor da criação; após lançar não edita', countNoActual:'Linhas sem contagem não entram', countConfirmDel:'Excluir este inventário? Estoque não muda', noData:'Sem dados', createdBy:'Criado por', ordQPh:'Buscar pedido/SKU, Enter abrir', batchAll:'Selecionar tudo', batchPick:'Separação em lote', batchDone:'Concluir em lote', batchPrint:'Imprimir em lote', batchConfirm:'Confirmar em lote', batchOrders:'Pedidos', batchExpect:'Itens previstos', batchStockHint:'Estoque já deduzido no pedido; concluir não altera o estoque', batchOk:'{0} concluídos', batchErr:'{0} falhas', batchRetry:'Repetir falhas', batchNone:'Selecione pedidos', batchClear:'Limpar seleção', batchWrongState:'Status inválido',
+    poInfoBoxes:'Caixas', poInfoCount:'Peças', poYes:'Sim', poNo:'Não', pwdChTitle:'Alterar senha', pwdChForce:'Primeiro acesso ou senha redefinida — altere a senha', pwdChCur:'Senha atual', pwdChNew:'Nova senha', pwdChConfirm:'Confirmar nova senha', pwdChSave:'Salvar', pwdChMismatch:'As senhas não coincidem', pwdChSame:'A nova senha não pode ser igual à atual', pwdChWeak:'Mínimo de 6 caracteres', pwdChNeedSql:'Autosserviço não ativado: peça ao admin executar o upgrade SQL', pwdChOk:'Senha alterada com sucesso', pwdChCurWrong:'Senha atual incorreta', resetPwd:'Redefinir senha', resetPwdTitle:'Confirmar redefinição', resetPwdGo:'Redefinir', resetPwdHint:'O usuário deverá alterar a senha no próximo acesso', resetPwdAsk:'Redefinir senha de {0} para admin777?', resetPwdOk:'Senha redefinida: admin777', dataLoading:'Carregando dados…', onibus:'Ônibus', outStock:'Esgotado', poImportNeedLib:'Biblioteca de importação ausente', srcShop:'Loja', logout:'Sair', rptPage:'Devoluções e relatórios', rmaTab:'Devoluções', tabTurn:'Giro', tabSlow:'Parados', tabMargin:'Margem', tabShip:'Prazo', rmaNew:'Nova devolução', rmaNo:'Nº devolução', rmaOrig:'Pedido origem', rmaCus:'Cliente', rmaNote2:'Obs', rmaCondGood:'Bom', rmaCondDef:'Defeituoso', rmaPost:'Entrar estoque', rmaPosted:'Entrado', rmaStrategyHint:'Bom retorna ao estoque (movimento RMA); defeituoso só registra', rmaQty:'Qtd', rmaDel:'Excluir', rptExport:'Exportar CSV', rptSku:'SKU', rptSold30:'Saída 30d', rptAvgStock:'Estoque', rptTurnover:'Giro', rptLastOut:'Última saída', rptMarginRev:'Receita', rptMarginCost:'Custo', rptMarginRate:'Margem', rptLead:'Tempo médio', rptOrders:'Concluídos', rptNone:'Sem dados', category:'Categoria', printLabel:'Imprimir etiqueta', reconPage:'Conciliação', reconAdmin:'Pedidos admin', reconShop:'Pedidos loja', reconInToday:'Entradas hoje', reconOutToday:'Saídas hoje', reconAnom:'Anomalias', reconNegStock:'Estoque negativo', reconLate:'Pendente >48h', reconNoShip:'Sem info de envio', reconAmtDiff:'Valor divergente', reconNone:'Sem anomalias', auditPage:'Log e alertas', auditTitle:'Log de auditoria', notiTitle:'Alertas de estoque', auditTime:'Hora', auditBy:'Operador', auditType:'Tipo', auditTable:'Objeto', auditSummary:'Resumo', notiQty:'Atual', notiMin:'Mínimo', notiResend:'Reenviar', notiView:'Ver', notiResolved:'Resolvido', notiEmpty:'Sem alertas', auditEmpty:'Sem registros', lowStock:'Baixo', countTask:'Inventário', countNew:'Novo inventário', countNo:'Nº', countName:'Nome', countScope:'Escopo', countScopeAll:'Total', countScopeCat:'Por categoria', countCat:'Categoria', countCreate:'Criar inventário', countRows:'linhas', countEntered:'Contado', countBook:'Sistema', countActual:'Contado', countDiff:'Diferença', countPlu:'Sobra', countPls:'Falta', countSave:'Salvar', countPost:'Lançar', countStatusOpen:'Em andamento', countPosted:'Lançado', countDel:'Excluir', countBack:'Voltar', countPostTitle:'Confirmar lançamento', countPostHint:'O lançamento ajusta o estoque pela diferença e grava movimento (prefixo COUNT); sistema é o valor da criação; após lançar não edita', countNoActual:'Linhas sem contagem não entram', countConfirmDel:'Excluir este inventário? Estoque não muda', noData:'Sem dados', createdBy:'Criado por', ordQPh:'Buscar pedido/SKU, Enter abrir', batchAll:'Selecionar tudo', batchPick:'Separação em lote', batchDone:'Concluir em lote', batchPrint:'Imprimir em lote', batchConfirm:'Confirmar em lote', batchOrders:'Pedidos', batchExpect:'Itens previstos', batchStockHint:'Estoque já deduzido no pedido; concluir não altera o estoque', batchOk:'{0} concluídos', batchErr:'{0} falhas', batchRetry:'Repetir falhas', batchNone:'Selecione pedidos', batchClear:'Limpar seleção', batchWrongState:'Status inválido',
 
   }
 
@@ -5487,6 +5522,8 @@ async function enterApp() {
   if ((DB.prods || []).length) { _enter(); _bootP.then(function () { render(curP || (sl ? 'sWork' : 'dash')); }); }
 
   else { _bootP.then(_enter, _enter); }
+
+  if (user && user.perm && user.perm.pwdMustChange === 1) { try { pwdForceChange(); } catch (_) {} }
 
 }
 
@@ -8857,6 +8894,10 @@ function markPreValKeep() {}
 
 // ═══════════════════════════════════════
 
+let navGrp = '';
+
+function navGrpPick(k) { navGrp = k; try { buildNav(); } catch (_) {} }
+
 function buildNav() {
 
   const n = document.getElementById('sbNav'), sl = user.r==='sales';
@@ -8905,77 +8946,44 @@ function buildNav() {
 
   let h = '';
 
-  if (sl) {
-
-    h = '<div class="nl">'+t('overview')+'</div><div class="ni on" data-p="sWork" onclick="goPage(\'sWork\',this)">'+sv.d+' '+t('salesWorkspace')+'</div>'
-
-      + '<div class="nl">'+t('orders')+'</div><div class="ni" data-p="sNewOrd" onclick="goPage(\'sNewOrd\',this)">'+sv.ord+' '+t('newOrder')+'</div><div class="ni" data-p="sOrds" onclick="goPage(\'sOrds\',this)">'+sv.ord+' '+t('orderList')+'</div>'
-
-      + '<div class="nl">'+t('customerMgmt')+'</div><div class="ni" data-p="sCus" onclick="goPage(\'sCus\',this)">'+sv.cus+' '+t('customerMgmt')+'</div>'
-
-      + '<div class="nl">'+t('management')+'</div><div class="ni" data-p="sProds" onclick="goPage(\'sProds\',this)">'+sv.sr+' '+t('productQuery')+'</div>';
-
-  } else {
-
-    h = '<div class="nl">'+t('overview')+'</div><div class="ni on" data-p="dash" onclick="goPage(\'dash\',this)">'+sv.d+' '+t('dashboard')+'</div><div class="nl">'+t('management')+'</div>';
-
-    if (has('viewInventory')) h += '<div class="ni" data-p="inv" onclick="goPage(\'inv\',this)">'+sv.inv+' '+t('inventory')+'</div>';
-
-    if (has('inbound')) h += '<div class="ni" data-p="inb" onclick="goPage(\'inb\',this)">'+sv.inn+' '+t('inboundRecord')+'</div>';
-
-    if (has('outbound')) h += '<div class="ni" data-p="outb" onclick="goPage(\'outb\',this)">'+sv.out+' '+t('outboundRecord')+'</div>';
-
-if (has('inbound')) h += '<div class="ni" data-p="count" onclick="goPage(\'count\',this)">'+sv.chk+' '+t('countTask')+'</div>';
-
-if (has('processOrder')) h += '<div class="ni" data-p="audit" onclick="goPage(\'audit\',this)">'+sv.tag+' '+t('auditPage')+'</div>';
-
-if (has('processOrder')) h += '<div class="ni" data-p="recon" onclick="goPage(\'recon\',this)">'+sv.ana+' '+t('reconPage')+'</div>';
-
-if (has('processOrder')) h += '<div class="ni" data-p="rpt" onclick="goPage(\'rpt\',this)">'+sv.ship+' '+t('rptPage')+'</div>';
-
-    h += '<div class="nl">'+t('orders')+'</div><div class="ni" data-p="whOrd" onclick="goPage(\'whOrd\',this)">'+sv.ord+' '+t('orderProcess')+'</div>';
-
-    h += '<div class="nl">'+t('productLabels')+'</div>';
-
-    h += '<div class="ni" data-p="inv" onclick="goPageLabel(\'inv\',\'novo\',this)">'+sv.novo+' Novo</div>';
-
-    h += '<div class="ni" data-p="inv" onclick="goPageLabel(\'inv\',\'oferta\',this)">'+sv.oferta+' Oferta</div>';
-
-    h += '<div class="ni" data-p="inv" onclick="goPageLabel(\'inv\',\'promocao\',this)">'+sv.promo+' Promoção</div>';
-
-    if (user.r==='wh_admin') {
-
-      h += '<div class="nl">'+t('financeMgmtNav')+'</div>';
-
-      h += '<div class="ni" data-p="ana" onclick="goPage(\'ana\',this)">'+sv.ana+' '+t('analytics')+'</div>';
-
-      h += '<div class="ni" data-p="paySettings" onclick="goPage(\'paySettings\',this)">'+sv.pay+' '+t('payAccount')+'</div>';
-
-      h += '<div class="ni" data-p="shipAddr" onclick="goPage(\'shipAddr\',this)">'+sv.ship+' '+t('shipSettings')+'</div>';
-
-      h += '<div class="ni" data-p="billReview" onclick="goPage(\'billReview\',this)">'+sv.bill+' '+t('billReview')+'</div>';
-
-      h += '<div class="ni" data-p="labelPrice" onclick="goPage(\'labelPrice\',this)">'+sv.tag+' '+t('labelPrice')+'</div>';
-
-      h += '<div class="nl">'+t('system')+'</div>';
-
-      h += '<div class="ni" data-p="approvals" onclick="goPage(\'approvals\',this)">'+sv.chk+' '+t('approvalCenter')+'</div>';
-
-      h += '<div class="ni" data-p="memberLevels" onclick="goPage(\'memberLevels\',this)">'+sv.cus+' '+t('memberLevel')+'</div>';
-
-      h += '<div class="ni" data-p="accts" onclick="goPage(\'accts\',this)">'+sv.usr+' '+t('accounts')+'</div>';
-
-      h += '<div class="ni" data-p="cats" onclick="goPage(\'cats\',this)">'+sv.cat+' '+t('categories')+'</div>';
-
-      h += '<div class="ni" data-p="data" onclick="goPage(\'data\',this)">'+sv.cat+' '+t('dataCenter')+'</div>';
-
-      h += '<div class="ni" data-p="purchase" onclick="goPage(\'purchase\',this)">'+sv.ord+' '+t('purchaseDrafts')+'</div>';
-
-    }
-
+// ═══ 双级导航(panel+panel): 左=一级分组,右=二级菜单,各占一半 ═══
+const ni = function (p, ic, label, onclick) {
+  return '<div class="ni' + (curP === p ? ' on' : '') + '" data-p="' + p + '" onclick="' + (onclick || ('goPage(\'' + p + '\',this)')) + '">' + sv[ic] + ' ' + label + '</div>';
+};
+const groups = [];
+if (sl) {
+  groups.push({ g: 'overview', items: [ni('sWork', 'd', t('salesWorkspace'))] });
+  groups.push({ g: 'orders', items: [ni('sNewOrd', 'ord', t('newOrder')), ni('sOrds', 'ord', t('orderList'))] });
+  groups.push({ g: 'customerMgmt', items: [ni('sCus', 'cus', t('customerMgmt'))] });
+  groups.push({ g: 'management', items: [ni('sProds', 'sr', t('productQuery'))] });
+} else {
+  const g1 = { g: 'overview', items: [ni('dash', 'd', t('dashboard'))] };
+  if (has('viewInventory')) g1.items.push(ni('inv', 'inv', t('inventory')));
+  if (has('inbound')) g1.items.push(ni('inb', 'inn', t('inboundRecord')));
+  if (has('outbound')) g1.items.push(ni('outb', 'out', t('outboundRecord')));
+  if (has('inbound')) g1.items.push(ni('count', 'chk', t('countTask')));
+  if (has('processOrder')) g1.items.push(ni('audit', 'tag', t('auditPage')));
+  if (has('processOrder')) g1.items.push(ni('recon', 'ana', t('reconPage')));
+  if (has('processOrder')) g1.items.push(ni('rpt', 'ship', t('rptPage')));
+  groups.push(g1);
+  groups.push({ g: 'orders', items: [ni('whOrd', 'ord', t('orderProcess'))] });
+  groups.push({ g: 'productLabels', items: [
+    ni('inv', 'novo', 'Novo', "goPageLabel('inv','novo',this)"),
+    ni('inv', 'oferta', 'Oferta', "goPageLabel('inv','oferta',this)"),
+    ni('inv', 'promo', 'Promoção', "goPageLabel('inv','promocao',this)")
+  ] });
+  if (user.r === 'wh_admin') {
+    groups.push({ g: 'financeMgmtNav', items: [ni('ana', 'ana', t('analytics')), ni('paySettings', 'pay', t('payAccount')), ni('shipAddr', 'ship', t('shipSettings')), ni('billReview', 'bill', t('billReview')), ni('labelPrice', 'tag', t('labelPrice'))] });
+    groups.push({ g: 'system', items: [ni('approvals', 'chk', t('approvalCenter')), ni('memberLevels', 'cus', t('memberLevel')), ni('accts', 'usr', t('accounts')), ni('cats', 'cat', t('categories')), ni('data', 'cat', t('dataCenter')), ni('purchase', 'ord', t('purchaseDrafts'))] });
   }
-
-  n.innerHTML = h;
+}
+const hasP = function (g, p) { return g && g.items.some(function (it) { return it.indexOf('data-p="' + p + '"') >= 0; }); };
+const gp = groups.find(function (g) { return hasP(g, curP); });
+const active = navGrp || (gp ? gp.g : (groups[0] && groups[0].g));
+const p1 = groups.map(function (g) { return '<button type="button" class="navg' + (g.g === active ? ' on' : '') + '" onclick="navGrpPick(\'' + g.g + '\')">' + t(g.g) + '</button>'; }).join('');
+const gcur = groups.find(function (g) { return g.g === active; });
+h = '<div class="navd"><div class="navd-p">' + p1 + '</div><div class="navd-p">' + (gcur ? gcur.items.join('') : '') + '</div></div>';
+n.innerHTML = h;
 
 }
 
@@ -9046,6 +9054,10 @@ function goPage(p, el, keepLabel) {
   else { const e = document.querySelector('[data-p="'+p+'"]'); if (e) e.classList.add('on'); }
 
   curP = p;
+
+  navGrp = '';
+
+  try { buildNav(); } catch (_) {}
 
   const ts = {dash:t('dashboard'),inv:t('inventory'),inb:t('inboundRecord'),outb:t('outboundRecord'),ana:t('analytics'),accts:t('accounts'),cats:t('categories'),whOrd:t('orderProcess'),sWork:t('salesWorkspace'),sNewOrd:t('newOrder'),sOrds:t('orderList'),sProds:t('productQuery'),sCus:t('customerMgmt'),approvals:t('approvalCenter'),paySettings:t('payAccountSettings'),billReview:t('billReview'),shipAddr:t('shipSettings'),labelPrice:t('labelPrice'),memberLevels:t('memberLevel'),data:t('dataCenter'),purchase:t('purchaseDrafts')};
 
@@ -10267,7 +10279,7 @@ function rInv() {
 
   const _poBanner = (fStock === 'low') ? '<div class="card" style="margin:.5rem 0 .85rem;padding:.75rem 1rem;display:flex;gap:.65rem;flex-wrap:wrap;align-items:center"><span style="font-size:.82rem;color:var(--t2)">' + t('poLowCount', fl.length) + '</span><button type="button" class="btn bp" onclick="goPage(\'purchase\')">' + (t('purchaseDrafts') || '采购') + '</button></div>' : '';
 
-  return _poBanner + '<div class="tb inv-bar"><div class="sbox"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="iS" value="' + av(iSq) + '" placeholder="' + t('searchNameSku') + '" oninput="iSq=this.value;_ic=this.selectionStart;iPg=1;render(\'inv\');rf(\'iS\')" /></div><input type="text" id="iY" value="' + av(iYq) + '" placeholder="' + t('year') + '" oninput="iYq=this.value;_ic=this.selectionStart;iPg=1;render(\'inv\');rf(\'iY\')" style="width:92px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:.78rem" /><span class="tbsp"></span>' + invStockFilterBar() + (has('addProduct') ? '<button class="btn bp bs aw" onclick="openAddP()">+ ' + t('addNew') + '</button>' : '') + '</div>' + labelBar + '<div style="margin-bottom:.7rem">' + ch + '</div><div class="tw">' + sortBar + '<div class="pcards">' + tb + '</div><div class="tf"><span>' + t('items') + total + ' · ' + iPg + '/' + tp + '</span>' + pgSizeSel + '<div class="pag">' + pg + '</div></div></div>';
+  return _poBanner + '<div class="tb inv-bar"><div class="sbox"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" id="iS" value="' + av(iSq) + '" placeholder="' + t('searchNameSku') + '" oninput="iSq=this.value;_ic=this.selectionStart;iPg=1;render(\'inv\');rf(\'iS\')" /></div><input type="text" id="iY" value="' + av(iYq) + '" placeholder="' + t('year') + '" oninput="iYq=this.value;_ic=this.selectionStart;iPg=1;render(\'inv\');rf(\'iY\')" style="width:92px;background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);color:var(--t1);font-size:.78rem" /><span class="tbsp"></span>' + invStockFilterBar() + (has('addProduct') ? '<button class="btn bp bs aw" onclick="openAddP()">+ ' + t('addNew') + '</button>' : '') + '</div>' + labelBar + '<div style="margin-bottom:.7rem">' + ch + '</div>' + '<div class="tw">' + sortBar + '<div class="pcards">' + tb + '</div><div class="tf"><span>' + t('items') + total + ' · ' + iPg + '/' + tp + '</span>' + pgSizeSel + '<div class="pag">' + pg + '</div></div></div>';
 
 }
 
@@ -11506,11 +11518,11 @@ function rAccts() {
 
     const self = a.id === user.id;
 
-    return '<tr class="acct-row" onclick="openAcctDetail(' + a.id + ')"><td><strong>' + esc(a.u) + '</strong>' + (self ? ' <span class="badge b-on" style="font-size:.55rem">' + t('myProfile') + '</span>' : '') + '</td><td>' + esc(a.n) + '</td><td><span class="badge ' + rc + '">' + t(ROLES[a.r] || a.r) + '</span></td><td><span class="badge ' + (a.s === 'active' ? 'b-on' : 'b-off') + '">' + (a.s === 'active' ? t('enabled') : t('disabled')) + '</span></td><td style="text-align:right;color:var(--t3)">›</td></tr>';
+    return '<tr class="acct-row" onclick="openAcctDetail(' + a.id + ')"><td><strong>' + esc(a.u) + '</strong></td><td>' + esc(a.n) + '</td><td><span class="badge ' + rc + '">' + t(ROLES[a.r] || a.r) + '</span></td><td><span class="badge ' + (a.s === 'active' ? 'b-on' : 'b-off') + '">' + (a.s === 'active' ? t('enabled') : t('disabled')) + '</span></td>' + (user.r === 'wh_admin' ? '<td style="text-align:right"><button type="button" class="btn bg bs" onclick="event.stopPropagation();acctResetAsk(' + a.id + ')" title="' + t('resetPwd') + '"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 2l-2 2m-7.6 7.6a5.5 5.5 0 11-7.78 7.78 5.5 5.5 0 017.78-7.78zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg><span class="acct-btn-t">' + t('resetPwd') + '</span></button></td>' : '') + '</tr>';
 
   }).join('');
 
-  return reqHtml + '<div class="tb"><span class="tbsp"></span><button class="btn bp bs aw" onclick="openAddAcct()">' + t('addUser') + '</button></div><div class="tw"><div class="ts"><table><thead><tr><th>' + t('username') + '</th><th>' + t('displayName') + '</th><th>' + t('role') + '</th><th>' + t('status') + '</th><th></th></tr></thead><tbody>' + rows + '</tbody><\/table></div></div>';
+  return reqHtml + '<div class="tb"><span class="tbsp"></span><button class="btn bp bs aw" onclick="openAddAcct()">' + t('addUser') + '</button></div><div class="tw"><div class="ts"><table><tbody>' + rows + '</tbody><\/table></div></div>';
 
 }
 
@@ -11557,7 +11569,9 @@ async function saveAcct() {
 
   try {
 
-    const { data, error } = await sb.rpc('app_save_account', {
+    if (!id) dp.pwdMustChange = 1; else { const _o = (DB.accts.find(function (x) { return String(x.id) === String(id); }) || {}).perm || {}; if (_o.pwdMustChange === 1) dp.pwdMustChange = 1; }
+
+const { data, error } = await sb.rpc('app_save_account', {
 
       p_id: id ? Number(id) : null,
 
@@ -11706,6 +11720,101 @@ function permListHtml(perm, role) {
 }
 
 
+
+// 首次登录/重置后强制改密(pwdMustChange 标记存于 perms,零 DDL)
+function pwdForceChange() {
+  ['pwdChCur', 'pwdChNew', 'pwdChConfirm'].forEach(function (id) { const el = document.getElementById(id); if (el) el.value = ''; });
+  const hint = document.getElementById('pwdChHint');
+  const forced = !!(user && user.perm && user.perm.pwdMustChange === 1);
+  if (hint) { hint.style.display = forced ? 'block' : 'none'; hint.textContent = forced ? t('pwdChForce') : ''; }
+  oMo('pwdChMo');
+}
+
+function pwdChClose() {
+  if (user && user.perm && user.perm.pwdMustChange === 1) { doLogout(); return; }
+  cMo('pwdChMo');
+}
+
+async function pwdChange() {
+  const cur = (document.getElementById('pwdChCur') || {}).value || '';
+  const nw = (document.getElementById('pwdChNew') || {}).value || '';
+  const cf = (document.getElementById('pwdChConfirm') || {}).value || '';
+  if (!nw || nw.length < 6) { toast(t('pwdChWeak'), 'er'); return; }
+  if (nw !== cf) { toast(t('pwdChMismatch'), 'er'); return; }
+  if (cur && nw === cur) { toast(t('pwdChSame'), 'er'); return; }
+  const a = DB.accts.find(function (x) { return x.id === user.id; }) || {};
+  if (!cur) { toast(t('pwdChCurWrong'), 'er'); return; }
+  let chk = null; try { chk = await sb.rpc('app_login', { p_username: a.u || user.u, p_password: cur }); } catch (_) {}
+  if (!(chk && chk.data && chk.data.ok)) { toast(t('pwdChCurWrong'), 'er'); return; }
+  const done = function () {
+    if (user.perm) delete user.perm.pwdMustChange;
+    logAudit('perm', 'accounts', 'selfPwdChange:' + (a.u || user.u));
+    cMo('pwdChMo');
+    toast(t('pwdChOk'), 'ok');
+  };
+  // 通道1: 自助改密 RPC(全角色,服务端校验旧密码;需 SQL 升级已执行)
+  try {
+    const r1 = await sb.rpc('app_change_password', { p_old_password: cur, p_new_password: nw });
+    if (r1 && r1.data && r1.data.ok) { done(); return; }
+    if (r1 && r1.data && r1.data.ok === false && !r1.error) {
+      toast(r1.data.error === 'invalid' ? t('pwdChCurWrong') : (t('opFailed') + ': ' + r1.data.error), 'er');
+      return;
+    }
+  } catch (_) {}
+  // 通道2: 管理员自改(旧通道兼容)
+  try {
+    const perms = Object.assign({}, a.perm || a.perms || user.perm || {});
+    delete perms.pwdMustChange;
+    const { data, error } = await sb.rpc('app_save_account', {
+      p_id: Number(user.id), p_username: a.u || user.u, p_password: nw,
+      p_display_name: a.n || user.n || '', p_role: a.r || user.r, p_status: a.s || user.s || 'active',
+      p_perms: perms
+    });
+    if (error) throw error;
+    if (data && data.ok === false) {
+      toast(data.error === 'forbidden' ? t('pwdChNeedSql') : (t('opFailed') + ': ' + data.error), 'er');
+      return;
+    }
+    user.perm = perms;
+    done();
+  } catch (e) { toast(t('opFailed') + ': ' + ((e && e.message) || e), 'er'); }
+}
+
+
+// 重置密码:modal 确认入口
+function acctResetAsk(id) {
+  const a = DB.accts.find(function (x) { return x.id === id; });
+  if (!a) return;
+  window._resetPwdId = id;
+  const body = document.getElementById('resetPwdBody');
+  if (body) body.innerHTML = '<div style="font-size:.82rem;color:var(--t1)">' + t('resetPwdAsk').replace('{0}', '<strong>' + esc(a.u) + '</strong>') + '</div>'
+    + '<div style="font-size:.68rem;color:var(--t3);margin-top:.55rem">' + t('resetPwdHint') + '</div>';
+  oMo('resetPwdMo');
+}
+
+function acctResetDo() {
+  const id = window._resetPwdId;
+  cMo('resetPwdMo');
+  if (id != null) acctResetPwd(id);
+}
+
+// W: 管理员重置账号密码(重置为 admin777)
+async function acctResetPwd(id) {
+  const a = DB.accts.find(function (x) { return x.id === id; });
+  if (!a) return;
+  if (!(user && user.r === 'wh_admin')) { toast(t('noPermission'), 'er'); return; }
+
+  try {
+    const { error } = await sb.rpc('app_save_account', {
+      p_id: Number(a.id), p_username: a.u, p_password: 'admin777',
+      p_display_name: a.n || '', p_role: a.r, p_status: a.s || 'active',
+      p_perms: Object.assign({}, a.perm || a.perms || {}, { pwdMustChange: 1 })
+    });
+    if (error) throw error;
+    logAudit('perm', 'accounts', 'resetPwd:' + a.u);
+    toast(t('resetPwdOk') || '密码已重置为 admin777', 'ok');
+  } catch (e) { toast(t('opFailed') + ': ' + ((e && e.message) || e), 'er'); }
+}
 
 function openAcctDetail(id) {
 
